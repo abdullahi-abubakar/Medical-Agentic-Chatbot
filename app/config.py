@@ -19,12 +19,12 @@ class Settings(BaseSettings):
     openai_api_key: str = ''
     pinecone_api_key: str = ''
     tavily_api_key: str = ''
-    pinecone_index_name: str = "medical-assistant"
+    pinecone_index: str = "medical-assistant"
     openai_chat_model: str = "gpt-4o-mini"
     openai_embedding_model: str = "text-embedding-3-small"
-    openai_vision_model: str = "gpt-4.1-vision-preview"
+    openai_vision_model: str = "gpt-4o-mini"
     api_token: str = ''
-    allowed_origins: str = 'http://localhost:3000'
+    allowed_origins: str = ''
     model_config = SettingsConfigDict(env_file=".env", extra="ignore")
 
 settings = Settings()

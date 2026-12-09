@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="MedGuide AI — an educational medical information assistant.">
+  <meta name="theme-color" content="#0b5566">
+  <title>MedGuide AI · Medical Education Assistant</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230b5566'/%3E%3Cpath d='M13 7h6v6h6v6h-6v6h-6v-6H7v-6h6z' fill='white'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <div class="shell">
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M9.5 3h5v6.5H21v5h-6.5V21h-5v-6.5H3v-5h6.5z"/></svg>
+        </span>
+        <div>
+          <h1>MedGuide AI</h1>
+          <p>Medical education assistant</p>
+        </div>
+      </div>
+      <span id="status" class="status" role="status">Checking…</span>
+    </header>
+
+    <main class="chat">
+      <div class="notice" role="note">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 1 21h22L12 2zm1 15h-2v2h2v-2zm0-7h-2v5h2v-5z"/></svg>
+        <p><strong>For education only.</strong> MedGuide does not diagnose, prescribe, or replace a clinician. In an emergency, call your local emergency number.</p>
+      </div>
+
+      <section class="conversation" aria-label="Conversation">
+        <div class="welcome">
+          <span class="welcome-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M9.5 3h5v6.5H21v5h-6.5V21h-5v-6.5H3v-5h6.5z"/></svg>
+          </span>
+          <h2>What would you like to learn about?</h2>
+          <p>Ask about symptoms, conditions, tests, or treatments. Answers cite the reference encyclopedia and, when needed, current web sources.</p>
+          <ul class="capabilities">
+            <li><strong>Cited answers</strong><span>Page references from the medical encyclopedia</span></li>
+            <li><strong>Image context</strong><span>Attach or capture a photo for objective observations</span></li>
+            <li><strong>Voice</strong><span>Dictate a question or listen to the answer</span></li>
+          </ul>
+        </div>
+        <div id="messages" aria-live="polite"></div>
+      </section>
+
+      <div class="camera-panel">
+        <video id="video" hidden autoplay playsinline></video>
+        <div id="cameraActions" class="camera-actions" hidden>
+          <button type="button" id="snap" class="btn btn-primary">Use photo</button>
+          <button type="button" id="closeCamera" class="btn">Cancel</button>
+        </div>
+        <canvas id="canvas" hidden></canvas>
+      </div>
+
+      <form id="chatForm" class="composer">
+        <div id="preview" class="preview" hidden>
+          <img id="thumbnail" alt="Attached image preview">
+          <span>Image attached</span>
+          <button type="button" id="remove" class="btn btn-quiet">Remove</button>
+        </div>
+        <textarea id="message" rows="2" maxlength="4000" placeholder="Describe your question…" aria-label="Your question" required></textarea>
+        <div class="toolbar">
+          <div class="tools">
+            <label class="btn btn-tool" for="image" title="Attach an image">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.5 6.5v10a4.5 4.5 0 0 1-9 0V5a3 3 0 0 1 6 0v10.5a1.5 1.5 0 0 1-3 0V6.5H9v9a3 3 0 0 0 6 0V5a4.5 4.5 0 0 0-9 0v11.5a6 6 0 0 0 12 0v-10z"/></svg>
+              Image
+            </label>
+            <input id="image" type="file" accept="image/png,image/jpeg,image/webp" hidden>
+            <button type="button" id="camera" class="btn btn-tool" title="Take a photo">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3 7.2 5H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-3.2L15 3H9zm3 15a5 5 0 1 1 0-10 5 5 0 0 1 0 10zm0-2a3 3 0 1 0 0-6 3 3 0 0 0 0 6z"/></svg>
+              Camera
+            </button>
+            <button type="button" id="mic" class="btn btn-tool" title="Dictate your question">🎤 Voice</button>
+            <button type="button" id="listen" class="btn btn-tool" title="Read the last answer aloud">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3A4.5 4.5 0 0 0 14 8v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg>
+              Listen
+            </button>
+          </div>
+          <button type="submit" id="send" class="btn btn-primary btn-send">
+            Send
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.4 20.4 21 12 3.4 3.6 3.4 10.1 15 12 3.4 13.9z"/></svg>
+          </button>
+        </div>
+      </form>
+
+      <footer class="footer">
+        <p>Reference content includes the Gale Encyclopedia of Medicine (2002, A–B), which may be outdated.</p>
+        <details class="access">
+          <summary>API access</summary>
+          <label for="token">Access token (only if the server requires one)</label>
+          <input id="token" type="password" autocomplete="off" placeholder="Paste token">
+        </details>
+      </footer>
+    </main>
+  </div>
+  <script src="/static/app.js"></script>
+</body>
+</html>

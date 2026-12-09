@@ -1,0 +1,3 @@
+Step 1: Env -> App(Config) -> App(Knowledge) -> Ingest / Pinecone(store)
+Step 2: App(Agent) -> Test
+Step 3: App(Main) -> Static(app.js) -> Static(style.css)
