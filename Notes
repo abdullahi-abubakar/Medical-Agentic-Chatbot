@@ -1,3 +1,9 @@
 Step 1: Env -> App(Config) -> App(Knowledge) -> Ingest / Pinecone(store)
 Step 2: App(Agent) -> Test
 Step 3: App(Main) -> Static(app.js) -> Static(style.css)
+
+
+
+
+
+START COMMAND : uvicorn app.main:app --reload --host 127.0.0.1 --port 8000
