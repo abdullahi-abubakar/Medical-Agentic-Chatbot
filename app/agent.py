@@ -1,4 +1,5 @@
 import sqlite3
+import os
 from langchain_openai.decisions import Question
 from langgraph.checkpoint.sqlite import SqliteSaver
 from typing import TypedDict
@@ -120,7 +121,7 @@ builder.add_edge('web','answer')
 builder.add_edge('answer',END)
 
 # SQLite persistent state memory
-conn = sqlite3.connect("medical_memory.db", check_same_thread=False)
+conn = sqlite3.connect(os.getenv("MEMORY_DB_PATH", "medical_memory.db"), check_same_thread=False)
 memory = SqliteSaver(conn)
 
 graph = builder.compile(checkpointer=memory)

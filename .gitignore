@@ -222,3 +222,7 @@ __marimo__/
 # Streamlit
 .streamlit/secrets.toml
 =
+
+medguide-admin_credentials.csv
+MedGuideKeyPair.pem
+Notes

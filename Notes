@@ -1,9 +1,63 @@
 Step 1: Env -> App(Config) -> App(Knowledge) -> Ingest / Pinecone(store)
 Step 2: App(Agent) -> Test
 Step 3: App(Main) -> Static(app.js) -> Static(style.css)
-
+Step 4: Dockerfile ->  ".dockerignore" -> Docker desktop -> Docker build( test local )
 
 
 
 
 START COMMAND : uvicorn app.main:app --reload --host 127.0.0.1 --port 8000
+
+CONFIGURE/SETUP ADMIN USER FROM ROOT USER.
+
+Create one from the root console, then point the CLI at it.
+
+1. Create an admin user
+
+While signed in as root:
+
+IAM → Users → Create user
+Name: medguide-admin (any name is fine)
+Enable Provide user access to the AWS Management Console if you want a console login later
+On permissions: Attach policies directly → AdministratorAccess
+Create the user
+
+2. Create access keys for the CLI
+
+Open that user → Security credentials
+Create access key → use case Command Line Interface (CLI) → confirm
+Copy Access key ID and Secret access key (the secret is shown once)
+Do not paste those keys into this chat.
+
+3. Configure the CLI
+
+
+aws configure
+Use:
+
+Access Key ID / Secret Access Key: the values you just created
+Default region: us-east-1
+Default output format: json
+4. Confirm, then create the repo
+
+
+aws sts get-caller-identity
+aws ecr create-repository \
+  --repository-name medguide \
+  --image-scanning-configuration scanOnPush=true \
+  --region us-east-1
+get-caller-identity should print an Account, UserId, and Arn ending in medguide-admin. After that, create-repository should succeed.
+
+
+<!-- Create an ECR Amazon Elastic Container Registry -->
+aws ecr create-repository \
+  --repository-name medguide \
+  --image-scanning-configuration scanOnPush=true \
+  --region us-east-1
+
+  AWS Systems Manager (SSM) Parameter Store is a centralized, key-value store for managing runtime configuration data and secrets
+
+  aws ssm put-parameter --region us-east-1  --type SecureString --name /medguide/prod/TAVILY_API_KEY   --value 'tvly-1uVqzb-dOYV0I5kQCLM69AQCiHT5K2KZ187WwW03kLIbS6GH5'
+
+  
+aws ssm put-parameter --region us-east-1 --type String       --name /medguide/prod/ALLOWED_ORIGINS  --value 'http://YOUR_EC2_PUBLIC_IP:8000'

@@ -8,3 +8,6 @@ env.bak/
 venv.bak/
 *.db*
 .git
+medguide-admin_credentials.csv
+MedGuideKeyPair.pem
+Notes
